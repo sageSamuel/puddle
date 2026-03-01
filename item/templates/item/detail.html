@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+
+{% block title %} {{ item.name }} {% endblock %}
+
+{% block content %}
+    <div class="grid grid-cols-5 gap-6">
+        <div class="col-span-3">
+            <img src="{{ item.image.url }}" class="rounded-xl w-full h-96 object-contain bg-gray-200" alt="{{ item.name }}">
+        </div>
+        
+        <div class="col-span-2 p-6 bg-gray-100 rounded-xl">
+            <h1 class="mb-6 text-3xl">{{ item.name }}</h1> 
+            <p class="text-gray-500"><strong>Price: </strong>${{ item.price }}</p>
+            <p class="text-gray-500"><strong>Seller: </strong>{{ item.created_by.username }}</p>
+
+            {% if item.description %}
+            <p class="text-gray-700 mt-4">
+                <strong class="text-gray-500"> Description: </strong><br>
+                {{ item.description }}
+            </p>
+            {% endif %}
+
+            <a href="#" class="inline-block mt-6 px-6 py-3 text-lg font-semibold bg-teal-500 text-white rounded-xl hover:bg-teal-700">Contact Seller</a>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-12 px-8 py-12 bg-gray-100 rounded-xl">
+ 
+        <h2 class="mb-12 text-2xl text-center"> Related items </h2>
+
+        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+            {% for item in related_items %}
+                <a href="{% url 'item:item_detail' item.id %}" class="bg-white rounded-xl overflow-hidden flex flex-col hover:shadow-lg transition-shadow duration-200">
+                    <img src="{{ item.image.url }}" class="w-full h-full object-cover bg-gray-200" alt="{{ item.name }}">
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <h2 class="text-xl font-semibold truncate" title="{{ item.name }}">{{ item.name }}</h2>
+                        <p class="text-gray-500 mt-4">Price: ${{ item.price }}</p>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
